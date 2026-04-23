@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodAlert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- SECTION 1: AUTH PAGE -->
+<div id="auth-page">
+  <div class="auth-hero">
+    <div class="hero-logo">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M22 3C22 3 6 17 6 27a16 16 0 0 0 32 0C38 17 22 3 22 3Z" fill="#D32F2F"/>
+        <path d="M22 13C22 13 13 21 13 27a9 9 0 0 0 18 0C31 21 22 13 22 13Z" fill="#fff" opacity=".2"/>
+      </svg>
+      <span class="hero-brand">BloodAlert</span>
+    </div>
+    <p class="hero-tagline">Smart Emergency Response System</p>
+    <h1 class="hero-heading">The right blood,<br>at the right time.</h1>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-val">8</span><span class="stat-lbl">Blood Groups</span></div>
+      <div class="hero-stat"><span class="stat-val">50km</span><span class="stat-lbl">Alert Radius</span></div>
+      <div class="hero-stat"><span class="stat-val">&lt;2min</span><span class="stat-lbl">Response Time</span></div>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-tabs">
+      <button id="tab-signin" class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</button>
+      <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+    </div>
+
+    <!-- Sign In -->
+    <div id="signin-form">
+      <p class="form-label">I am a</p>
+      <div class="role-cards" id="login-role-cards">
+        <div class="role-card active" onclick="selectRole(this,'doctor')">
+          <span class="role-icon">&#x1F9BA;</span><span>Doctor</span>
+        </div>
+        <div class="role-card" onclick="selectRole(this,'donor')">
+          <span class="role-icon">&#x1FA78;</span><span>Donor</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="Password" />
+      </div>
+      <div id="login-error" class="form-error hidden"></div>
+      <button class="btn-primary" onclick="doLogin()">Sign In</button>
+      <div class="demo-hint">
+        <p class="demo-title">Demo Credentials</p>
+        <p>Doctor: <strong>doctor@demo.com</strong> / <strong>doctor123</strong></p>
+        <p>Donor: <strong>ravi@demo.com</strong> / <strong>donor123</strong></p>
+      </div>
+    </div>
+
+    <!-- Register -->
+    <div id="register-form" class="hidden">
+      <p class="form-label">I am a</p>
+      <div class="role-cards" id="reg-role-cards">
+        <div class="role-card active" onclick="selectRegRole('doctor')">
+          <span class="role-icon">&#x1F9BA;</span><span>Doctor</span>
+        </div>
+        <div class="role-card" onclick="selectRegRole('donor')">
+          <span class="role-icon">&#x1FA78;</span><span>Donor</span>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Phone</label>
+          <input id="reg-phone" type="tel" placeholder="9XXXXXXXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input id="reg-password" type="password" placeholder="Password" />
+      </div>
+      <div id="donor-fields">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="reg-blood">Blood Group</label>
+            <select id="reg-blood">
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-age">Age</label>
+            <input id="reg-age" type="number" placeholder="25" />
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-address">Address</label>
+        <input id="reg-address" type="text" placeholder="City, Area" />
+      </div>
+      <div id="reg-error" class="form-error hidden"></div>
+      <div id="reg-success" class="form-success hidden"></div>
+      <button class="btn-primary" onclick="doRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: APP SHELL -->
+<div id="app-page" class="hidden">
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-logo">
+        <svg width="26" height="26" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M22 3C22 3 6 17 6 27a16 16 0 0 0 32 0C38 17 22 3 22 3Z" fill="#D32F2F"/>
+        </svg>
+        <span>BloodAlert</span>
+      </div>
+      <nav id="app-nav" class="app-nav"></nav>
+    </div>
+    <div class="header-right">
+      <div class="notif-wrap">
+        <button class="notif-btn" onclick="toggleNotifications()" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="notif-badge" class="notif-badge hidden">0</span>
+        </button>
+        <div id="notif-panel" class="notif-panel hidden">
+          <div class="notif-header">
+            <span>Notifications</span>
+            <button onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="notif-list" class="notif-list"></div>
+        </div>
+      </div>
+      <span id="user-chip" class="user-chip"></span>
+      <button class="btn-signout" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+  <main id="main-content" class="main-content"></main>
+</div>
+
+<!-- Modal -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
